@@ -108,6 +108,27 @@
 
         .theme-toggle:active { transform: scale(0.9); }
 
+        .donate-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #00b894;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 100;
+            color: white;
+        }
+
+        .donate-btn:active { transform: scale(0.9); }
+
         .lang-selector {
             display: flex;
             justify-content: center;
@@ -385,6 +406,205 @@
         @keyframes slideUp { from { transform: translate(-50%, 100px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
         .hint.hide { animation: slideDown 0.3s forwards; }
         @keyframes slideDown { to { transform: translate(-50%, 100px); opacity: 0; } }
+
+        /* Modal de Doação */
+        .donation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .donation-content {
+            background: var(--game-bg);
+            border-radius: 20px;
+            padding: 30px 25px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: var(--shadow);
+            position: relative;
+            animation: slideInDown 0.3s;
+        }
+
+        @keyframes slideInDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .donation-content h2 {
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .donation-content .heart-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 15px;
+        }
+
+        .donation-content p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .donation-option {
+            background: var(--box-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .donation-option:hover {
+            border-color: var(--box-border);
+            transform: translateY(-2px);
+        }
+
+        .donation-option.coffee { background: #ffeaa7; color: #6c5ce7; }
+        .donation-option.lunch { background: #fff9c4; color: #e67e22; }
+        .donation-option.dinner { background: #e1bee7; color: #8e44ad; }
+
+        .donation-option span {
+            font-size: 1.5rem;
+        }
+
+        .donation-option-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .donation-option strong {
+            font-size: 1rem;
+            display: block;
+        }
+
+        .donation-option small {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .pix-section {
+            background: var(--level-easy-bg);
+            border: 2px solid var(--level-easy-border);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .pix-section h3 {
+            color: var(--level-easy-text);
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .pix-key {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+            margin-bottom: 10px;
+            color: #2d3436;
+        }
+
+        .donation-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .donation-buttons button {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .copy-btn:active { transform: scale(0.95); }
+
+        .open-link-btn {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .open-link-btn:active { transform: scale(0.95); }
+
+        .close-donation {
+            background: var(--box-bg);
+            color: var(--text-primary);
+            border: 2px solid var(--box-border);
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .close-donation:active { transform: scale(0.98); }
+
+        .copied-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #00b894;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s;
+            z-index: 2000;
+        }
         
         @media (max-width: 360px) {
             .question-box { font-size: 1.6rem; padding: 20px; }
@@ -395,11 +615,19 @@
             .percentage-circle::before { width: 85px; height: 85px; }
             .percentage-text { font-size: 1.5rem; }
             .game-header { margin-top: 45px; }
+            .donation-content { padding: 20px 15px; }
+            .donation-option { padding: 12px; }
         }
     </style>
 </head>
 <body>
     <div id="game">
+        
+        <button class="donate-btn" onclick="showDonationModal()" title="Apoie o Desenvolvedor">
+            💚
+        </button
+		<br>
+		
         
         <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
             <span id="theme-icon">🌙</span>
@@ -410,8 +638,9 @@
                 <button class="lang-btn active" onclick="setLanguage('pt')" id="btn-pt">🇧🇷 PT</button>
                 <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">🇺🇸 EN</button>
                 <button class="lang-btn" onclick="setLanguage('de')" id="btn-de">🇩🇪 DE</button>
+				
             </div>
-            
+            <h6>Seja um doador</h6>
             <h1 id="title-text">🧮 Matemática Master</h1>
             <span class="big-emoji">🎓✨📱</span>
             <p id="subtitle-text">Aprenda matemática brincando!</p>
@@ -594,7 +823,19 @@
                 msgRejected: ["N\u00E3o desista! Pratique mais um pouco! \uD83D\uDCAA", "Continue estudando! Voc\u00EA consegue! \uD83D\uDCDA", "Tente novamente! A pr\u00E1tica leva \u00E0 perfei\u00E7\u00E3o! \uD83C\uDFAF"],
                 hint: "\uD83D\uDC46 Toque em um dos n\u00FAmeros para responder!",
                 feedbackCorrect: "\uD83C\uDF89 Muito bem! Correto!",
-                feedbackWrong: "\uD83D\uDCA1 A resposta era"
+                feedbackWrong: "\uD83D\uDCA1 A resposta era",
+                donationTitle: "Apoie o Desenvolvedor",
+                donationSubtitle: "Se este app te ajudou, doe qualquer valor!",
+                donationCoffee: "Café & Bolo",
+                donationLunch: "Almoço",
+                donationDinner: "Jantar",
+                pixKey: "Chave PIX:",
+                copyPix: "Copiar Chave PIX",
+                copyLink: "Copiar Link",
+                openNubank: "Abrir Nubank",
+                closeDonation: "Fechar",
+                copiedSuccess: "✅ Copiado com sucesso!",
+                donationReminder: "💚 Gostou do app? Considere fazer uma doação para apoiar o desenvolvedor!"
             },
             en: {
                 title: "\uD83E\uDDEE Math Master",
@@ -641,7 +882,19 @@
                 msgRejected: ["Don't give up! Practice a bit more! \uD83D\uDCAA", "Keep studying! You can do it! \uD83D\uDCDA", "Try again! Practice makes perfect! \uD83C\uDFAF"],
                 hint: "\uD83D\uDC46 Tap on one of the numbers to answer!",
                 feedbackCorrect: "\uD83C\uDF89 Very good! Correct!",
-                feedbackWrong: "\uD83D\uDCA1 The answer was"
+                feedbackWrong: "\uD83D\uDCA1 The answer was",
+                donationTitle: "Support the Developer",
+                donationSubtitle: "If this app helped you, donate any amount!",
+                donationCoffee: "Coffee & Cake",
+                donationLunch: "Lunch",
+                donationDinner: "Dinner",
+                pixKey: "PIX Key:",
+                copyPix: "Copy PIX Key",
+                copyLink: "Copy Link",
+                openNubank: "Open Nubank",
+                closeDonation: "Close",
+                copiedSuccess: "✅ Copied successfully!",
+                donationReminder: "💚 Like the app? Consider making a donation to support the developer!"
             },
             de: {
                 title: "\uD83E\uDDEE Mathe Meister",
@@ -688,7 +941,19 @@
                 msgRejected: ["Gib nicht auf! \u00DCbe noch ein bisschen! \uD83D\uDCAA", "Lerne weiter! Du schaffst das! \uD83D\uDCDA", "Versuch es nochmal! \u00DCbung macht den Meister! \uD83C\uDFAF"],
                 hint: "\uD83D\uDC46 Tippe auf eine der Zahlen!",
                 feedbackCorrect: "\uD83C\uDF89 Sehr gut! Richtig!",
-                feedbackWrong: "\uD83D\uDCA1 Die Antwort war"
+                feedbackWrong: "\uD83D\uDCA1 Die Antwort war",
+                donationTitle: "Unterstütze den Entwickler",
+                donationSubtitle: "Wenn dir diese App geholfen hat, spende einen beliebigen Betrag!",
+                donationCoffee: "Kaffee & Kuchen",
+                donationLunch: "Mittagessen",
+                donationDinner: "Abendessen",
+                pixKey: "PIX Schlüssel:",
+                copyPix: "PIX Schlüssel kopieren",
+                copyLink: "Link kopieren",
+                openNubank: "Nubank öffnen",
+                closeDonation: "Schließen",
+                copiedSuccess: "✅ Erfolgreich kopiert!",
+                donationReminder: "💚 Gefällt dir die App? Erwäge eine Spende, um den Entwickler zu unterstützen!"
             }
         };
 
@@ -706,6 +971,199 @@
             score: 0, current: 0, correctCount: 0, wrongCount: 0,
             canAnswer: true, correctAnswer: null, level: 'easy', totalQuestions: 10
         };
+
+        const PIX_KEY = 'f6c00e65-b267-45d0-a6da-9ac9ca57a131';
+        const NUBANK_LINK = 'https://nubank.com.br/cobrar/11e4sv/69bcb0bc-4666-4e8d-a4b3-c504a18ad767';
+        const DONATION_REMINDER_DAYS = 7; // Mostra a cada 7 dias
+        
+        // Sistema de controle de doações
+        function checkDonationReminder() {
+            const lastShown = localStorage.getItem('donationLastShown');
+            const donated = localStorage.getItem('userDonated');
+            
+            // Se já doou, nunca mais mostra
+            if (donated === 'true') {
+                return;
+            }
+            
+            const now = new Date().getTime();
+            
+            // Se nunca mostrou, mostra agora
+            if (!lastShown) {
+                setTimeout(() => {
+                    showDonationReminderModal();
+                }, 3000); // Mostra após 3 segundos
+                return;
+            }
+            
+            // Verifica se já passou o período
+            const daysSinceLastShown = (now - parseInt(lastShown)) / (1000 * 60 * 60 * 24);
+            if (daysSinceLastShown >= DONATION_REMINDER_DAYS) {
+                setTimeout(() => {
+                    showDonationReminderModal();
+                }, 5000); // Mostra após 5 segundos
+            }
+        }
+
+        function showDonationReminderModal() {
+            const t = translations[currentLang];
+            const modal = document.createElement('div');
+            modal.className = 'donation-modal';
+            modal.innerHTML = `
+                <div class="donation-content">
+                    <div class="heart-icon">💚</div>
+                    <h2>${t.donationTitle}</h2>
+                    <p>${t.donationReminder}</p>
+                    <button class="btn btn-green" onclick="showDonationModal(); this.parentElement.parentElement.remove();">
+                        💚 Fazer uma Doação
+                    </button>
+                    <button class="close-donation" onclick="closeDonationReminder(this)">
+                        ${t.closeDonation}
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            localStorage.setItem('donationLastShown', new Date().getTime().toString());
+        }
+
+        function closeDonationReminder(btn) {
+            btn.parentElement.parentElement.remove();
+        }
+
+        function showDonationModal() {
+            const t = translations[currentLang];
+            const modal = document.createElement('div');
+            modal.className = 'donation-modal';
+            modal.id = 'donation-modal';
+            
+            modal.innerHTML = `
+                <div class="donation-content">
+                    <div class="heart-icon">💚</div>
+                    <h2>${t.donationTitle}</h2>
+                    <p>${t.donationSubtitle}</p>
+                    
+                    <div class="donation-option coffee">
+                        <span>☕</span>
+                        <div class="donation-option-text">
+                            <strong>${t.donationCoffee}</strong>
+                            <small>R$ 5,99</small>
+                        </div>
+                    </div>
+                    
+                    <div class="donation-option lunch">
+                        <span>🍽️</span>
+                        <div class="donation-option-text">
+                            <strong>${t.donationLunch}</strong>
+                            <small>R$ 9,99</small>
+                        </div>
+                    </div>
+                    
+                    <div class="donation-option dinner">
+                        <span>🍽️</span>
+                        <div class="donation-option-text">
+                            <strong>${t.donationDinner}</strong>
+                            <small>R$ 19,99</small>
+                        </div>
+                    </div>
+                    
+                    <div class="pix-section">
+                        <h3>${t.pixKey}</h3>
+                        <div class="pix-key">${PIX_KEY}</div>
+                        <div class="donation-buttons">
+                            <button class="copy-btn" onclick="copyPixKey()">
+                                📋 ${t.copyPix}
+                            </button>
+                        </div>
+                        <div class="donation-buttons" style="margin-top: 10px;">
+                            <button class="copy-btn" onclick="copyNubankLink()">
+                                🔗 ${t.copyLink}
+                            </button>
+                            <button class="open-link-btn" onclick="openNubankLink()">
+                                🔗 ${t.openNubank}
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button class="close-donation" onclick="closeDonationModal()">
+                        ${t.closeDonation}
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        function closeDonationModal() {
+            const modal = document.getElementById('donation-modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function copyPixKey() {
+            copyToClipboard(PIX_KEY);
+            // Marca que o usuário doou
+            localStorage.setItem('userDonated', 'true');
+        }
+
+        function copyNubankLink() {
+            copyToClipboard(NUBANK_LINK);
+            // Marca que o usuário doou
+            localStorage.setItem('userDonated', 'true');
+        }
+
+        function openNubankLink() {
+            window.open(NUBANK_LINK, '_blank');
+            // Marca que o usuário doou
+            localStorage.setItem('userDonated', 'true');
+        }
+
+        function copyToClipboard(text) {
+            const t = translations[currentLang];
+            
+            // Tenta usar a API moderna
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopiedNotification();
+                }).catch(() => {
+                    // Fallback
+                    fallbackCopy(text);
+                });
+            } else {
+                // Fallback para navegadores antigos
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showCopiedNotification();
+            } catch (err) {
+                alert('Erro ao copiar. Por favor, copie manualmente: ' + text);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        function showCopiedNotification() {
+            const t = translations[currentLang];
+            const notification = document.createElement('div');
+            notification.className = 'copied-notification';
+            notification.textContent = t.copiedSuccess;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
         
         function setLanguage(lang) {
             currentLang = lang;
@@ -976,6 +1434,9 @@
         document.addEventListener('DOMContentLoaded', () => {
             loadPreferences();
             document.addEventListener('dblclick', e => e.preventDefault());
+            
+            // Verifica se deve mostrar lembrete de doação
+            checkDonationReminder();
         });
     </script>
 </body>
